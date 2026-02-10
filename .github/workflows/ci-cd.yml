@@ -1,0 +1,62 @@
+name: Sentinelle DevSecOps Pipeline
+
+# Déclencheur : À chaque push sur la branche main
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  # Job 1 : Qualité du Code & Sécurité (SAST)
+  security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install bandit
+          # Bandit est un outil qui cherche des failles de sécu dans ton code Python
+
+      - name: Run Bandit (SAST Scan)
+        # On scanne tout le dossier, on ignore les asserts (-s B101)
+        run: bandit -r . -s B101
+
+  # Job 2 : Test fonctionnel de l'IA
+  ai-test:
+    needs: security-check # Attend que le check sécu soit OK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Sentinelle Scanner
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} # On injecte la clé secrète ici
+        run: python scan_file.py
+        # Si le script plante, la pipeline échoue 
+
+  # Job 3 : Construction Docker
+  build-container:
+    needs: ai-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Build Docker Image
+        run: docker build -t sentinelle-api .
+        # on vérifie juste que le build passe
