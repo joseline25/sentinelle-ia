@@ -1,1 +1,20 @@
-*.env, __pycache__, .venv, .vscode, node_modules, dist, build, *.log, .DS_Store, *.pyc, .idea, coverage/, *.sqlite3, *.egg-info/, .pytest
+# Exécutables et binaires
+minikube*
+kubectl
+*.exe
+*.dll
+*.so
+
+# Environnement Python (Très important !)
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Variables d'environnement (Sécurité !)
+.env
+
+# Logs et rapports
+logs/
+*.log
+normalized_logs.json

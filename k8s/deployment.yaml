@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sentinelle-deployment
+spec:
+  replicas: 1 # On veut 1 copie de l'application (pour l'instant)
+  selector:
+    matchLabels:
+      app: sentinelle
+  template:
+    metadata:
+      labels:
+        app: sentinelle
+    spec:
+      containers:
+      - name: sentinelle-api
+        image: sentinelle-api:latest # L'image qu'on a chargée dans Minikube
+        imagePullPolicy: Never # Important : force K8s à utiliser l'image locale
+        ports:
+        - containerPort: 8000
+        env:
+        - name: GEMINI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: sentinelle-secret
+              key: api-key

@@ -1,0 +1,87 @@
+[
+  {
+    "original_source": "apache_access.log",
+    "format": "APACHE_CLF",
+    "content": "IP: 127.0.0.1 - Request: GET /index.html HTTP/1.1 - Status: 200"
+  },
+  {
+    "original_source": "apache_access.log",
+    "format": "APACHE_CLF",
+    "content": "IP: 192.168.1.20 - Request: POST /login.php HTTP/1.1 - Status: 200"
+  },
+  {
+    "original_source": "apache_access.log",
+    "format": "APACHE_CLF",
+    "content": "IP: 10.5.5.5 - Request: GET /admin.php?id=1 UNION SELECT 1,2,3 HTTP/1.1 - Status: 200"
+  },
+  {
+    "original_source": "logs.txt",
+    "format": "APACHE_CLF",
+    "content": "IP: 192.168.1.10 - Request: GET /index.html HTTP/1.1 - Status: 200"
+  },
+  {
+    "original_source": "logs.txt",
+    "format": "APACHE_CLF",
+    "content": "IP: 192.168.1.12 - Request: GET /contact.php HTTP/1.1 - Status: 200"
+  },
+  {
+    "original_source": "logs.txt",
+    "format": "APACHE_CLF",
+    "content": "IP: 172.16.0.44 - Request: GET /products?id=1' OR '1'='1 HTTP/1.1 - Status: 200"
+  },
+  {
+    "original_source": "logs.txt",
+    "format": "APACHE_CLF",
+    "content": "IP: 192.168.1.15 - Request: GET /style.css HTTP/1.1 - Status: 304"
+  },
+  {
+    "original_source": "logs.txt",
+    "format": "APACHE_CLF",
+    "content": "IP: 10.0.2.5 - Request: GET /admin/login.php HTTP/1.1 - Status: 403"
+  },
+  {
+    "original_source": "logs.txt",
+    "format": "APACHE_CLF",
+    "content": "IP: 88.12.33.1 - Request: GET /search?q=<script>alert('pwned')</script> HTTP/1.1 - Status: 200"
+  },
+  {
+    "original_source": "logs.txt",
+    "format": "APACHE_CLF",
+    "content": "IP: 192.168.1.10 - Request: POST /api/v1/user HTTP/1.1 - Status: 201"
+  },
+  {
+    "original_source": "logs.txt",
+    "format": "APACHE_CLF",
+    "content": "IP: 55.66.77.88 - Request: GET /../../etc/passwd HTTP/1.1 - Status: 200"
+  },
+  {
+    "original_source": "logs.txt",
+    "format": "APACHE_CLF",
+    "content": "IP: 192.168.1.20 - Request: GET /images/logo.png HTTP/1.1 - Status: 200"
+  },
+  {
+    "original_source": "logs.txt",
+    "format": "APACHE_CLF",
+    "content": "IP: 45.33.22.11 - Request: GET /wp-login.php HTTP/1.1 - Status: 404"
+  },
+  {
+    "original_source": "webapp.json",
+    "format": "JSON",
+    "content": "IP: 45.33.22.11 - Msg: Failed login attempt for user admin "
+  },
+  {
+    "original_source": "firewall.csv",
+    "format": "CSV",
+    "content": "time=10:00:00 source=192.168.1.1 destination=8.8.8.8 action=ALLOW protocol=TCP"
+  },
+  {
+    "original_source": "firewall.csv",
+    "format": "CSV",
+    "content": "time=10:05:00 source=172.16.0.5 destination=192.168.1.50 action=BLOCK protocol=UDP"
+  },
+  {
+    "original_source": "firewall.csv",
+    "format": "CSV",
+    "content": "time=10:10:00 source=66.77.88.99 destination=192.168.1.100 action=ALLOW protocol=TCP"
+  }
+]

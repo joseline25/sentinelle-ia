@@ -1,0 +1,5 @@
+[
+  {"timestamp": "2026-02-03T10:00:00Z", "level": "INFO", "src_ip": "192.168.1.5", "message": "User login successful"},
+  {"timestamp": "2026-02-03T10:05:00Z", "level": "ERROR", "src_ip": "10.0.0.50", "message": "Database connection failed"},
+  {"timestamp": "2026-02-03T10:06:00Z", "level": "WARN", "src_ip": "45.33.22.11", "message": "Failed login attempt for user admin"}
+]

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sentinelle-service
+spec:
+  type: NodePort # Ouvre un port sur le "noeud" (ton PC virtuel Minikube)
+  selector:
+    app: sentinelle
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000

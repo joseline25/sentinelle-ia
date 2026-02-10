@@ -1,0 +1,4 @@
+time,source,destination,action,protocol
+10:00:00,192.168.1.1,8.8.8.8,ALLOW,TCP
+10:05:00,172.16.0.5,192.168.1.50,BLOCK,UDP
+10:10:00,66.77.88.99,192.168.1.100,ALLOW,TCP
