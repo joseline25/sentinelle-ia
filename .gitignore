@@ -5,13 +5,13 @@ kubectl
 *.dll
 *.so
 
-# Environnement Python (Très important !)
+# Environnement Python 
 venv/
 .venv/
 __pycache__/
 *.pyc
 
-# Variables d'environnement (Sécurité !)
+# Variables d'environnement 
 .env
 
 # Logs et rapports
